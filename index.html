@@ -148,7 +148,7 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 .week { margin: var(--s-3) 0 var(--s-4); row-gap: var(--s-2); }
 .week > * { grid-column: auto / span 2; }
 .week__free { font-size: var(--t-label); color: var(--muted); }
-.week__day { display: grid; gap: var(--s-2); align-content: start; min-height: 176px; padding-top: var(--s-2); border-top: 1px solid var(--line); }
+.week__day { display: grid; gap: var(--s-2); align-content: start; min-height: 142px; padding-top: var(--s-2); border-top: 1px solid var(--line); }
 @media (min-width: 640px) and (max-width: 1023px) { .week > * { grid-column: auto / span 3; } }
 .week__day:first-child { border-top-color: var(--ink); }
 .week__date { display: flex; align-items: baseline; gap: var(--s-1); font-size: var(--t-label); color: var(--muted); }
@@ -172,8 +172,9 @@ a.tile:hover .tile__more { text-decoration-color: var(--ink); }
 .adm__row .btn { min-height: 36px; height: 36px; }
 .adm__row .adm__when b { font-size: var(--t-body); }
 @media (max-width: 639px) {
-  .adm__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s-1); }
-  .adm__end { justify-content: flex-start; }
+  .adm__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-2); }
+  .adm__end { justify-content: space-between; }
+  .closing__links .footer__col { grid-column: 1 / -1; }
 }
 .adm__row.is-new { animation: adm-new 1.8s var(--ease); }
 @keyframes adm-new { from { background: color-mix(in oklab, var(--accent) 16%, transparent); } to { background: transparent; } }

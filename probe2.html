@@ -1,0 +1,516 @@
+<!doctype html>
+<!-- 한낮 (Hannat) — 성수동 촬영 스튜디오: 랜딩 + 실시간 견적·예약 + 관리자 보드.
+     type: place (사람이 오는 공간: 시간 단위로 빌리는 촬영 스튜디오)
+     deal: hero place (Recipe 3, never dealt) · nav nav-split · close close-photo · footer footer-columns ·
+           rhythm surface-pairs (견적·관리자 두 섹션) · buttons arrow · mark dots ·
+           offer composition tall-small → the three spaces run as a row of portrait tiles (side layout) so the
+           page holds the three priced spaces in one screen; place composition trio (스튜디오 안);
+           type moment address · rooms layout side (spaces, three across) · moment picture-develops on the
+           studio's tall photograph (develops once as it comes on screen, 1.6 s)
+     palette limewash-ochre: a limewash off-white ground and the ochre of the seamless paper in the photographs
+     type: the dealt pairing is Instrument Sans, a Latin-only face; a Korean page sets its text in a Korean
+           pairing of the same character (Noto Serif KR headings at 400, IBM Plex Sans KR text at 400/500)
+     the app: the booking builder and the admin board are the page's own product (the brief), so they are built
+            from the system's tokens, hairlines and controls rather than pasted from the UI kit -->
+<html lang="ko" data-type="place" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한낮: 성수동 촬영 스튜디오</title>
+<meta name="description" content="화이트 사이클로라마, 자연광 룸, 리빙 세트를 시간 단위로 빌리는 성수동 촬영 스튜디오. 견적과 예약을 한 화면에서 끝냅니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한낮: 성수동 촬영 스튜디오">
+<meta property="og:description" content="세 개의 촬영 공간, 시간당 45,000원부터. 구성을 고르면 금액이 바로 계산되고, 예약은 하루 안에 확정됩니다.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4efe5">
+<!-- <link rel="canonical" href="https://ion1125kr.github.io/studio-booking-demo/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f4efe5; --p-surface: #e7dfcf; --p-ink: #29251e; --p-muted: #675e51;
+  --p-accent: #8c6418; --p-accent-ink: #ffffff; --p-action: #8c6418; --p-action-ink: #ffffff;
+  --p-inv-bg: #29251e; --p-inv-surface: #35312a; --p-inv-ink: #f4efe5; --p-inv-muted: #a09b92;
+  --p-inv-accent: #f4efe5; --p-inv-accent-ink: #29251e; --p-inv-action: #f4efe5; --p-inv-action-ink: #29251e;
+  --font-display: "Noto Serif KR", "Instrument Sans", Georgia, serif;
+  --font-text: "IBM Plex Sans KR", "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+}
+
+/* Korean breaks between words, not inside one (no "스 / 튜디오") */
+body { word-break: keep-all; overflow-wrap: break-word; }
+
+/* ---- the hero's photograph, a step taller than Recipe 3's 480 (a photograph studio is sold by the room) ---- */
+@media (min-width: 640px) { .hero--tall { --photo: min(540px, 60svh); } }
+
+/* ---- the visit's type moment (sections.md, place: the address set large) ---- */
+.type-moment {
+  font: var(--display-weight) clamp(40px, 6vw, 92px)/1.08 var(--font-display);
+  letter-spacing: -0.03em; margin: var(--s-6) 0 var(--s-7);
+}
+.type-moment a { text-decoration: none; }
+.type-moment a:hover, .type-moment a:focus-visible { text-decoration: underline 2px; text-underline-offset: .1em; }
+@media (max-width: 639px) { .type-moment { margin: var(--s-4) 0 var(--s-5); } }
+
+/* ---- the booking builder (the page's own product) ---- */
+#booking form.form { display: block; }
+.bk__fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--s-1); }
+.bk__fieldset + .bk__fieldset { margin-top: var(--s-5); }
+.bk__fieldset > legend { padding: 0; margin-bottom: var(--s-2); }
+.bk__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+.bk__pair > .bk__fieldset + .bk__fieldset { margin-top: 0; }
+.opt {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 2px var(--s-3); align-items: center;
+  min-height: 56px; padding-block: var(--s-2); border-bottom: 1px solid var(--line); cursor: pointer;
+}
+.opt input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.opt__text { display: grid; gap: 2px; }
+.opt__name { font-weight: 500; }
+.opt__detail, .opt__price { color: var(--muted); font-size: var(--t-small); line-height: 1.4; }
+.opt__price { justify-self: end; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.opt:has(input:checked) { border-bottom-color: var(--ink); }
+.opt:has(input:checked) .opt__detail { color: var(--ink); }
+.opt--line { min-height: 44px; grid-template-columns: 18px minmax(0, 1fr) auto; }
+.opt--line .opt__name { font-weight: 400; }
+.opt--line .opt__price { color: var(--ink); }
+
+.step { display: inline-grid; grid-template-columns: 44px minmax(80px, auto) 44px; align-items: center; border: 1px solid var(--line-strong); }
+.step__btn { width: 44px; height: 44px; border: 0; background: none; color: var(--ink); font: 400 20px/1 var(--font-text); cursor: pointer; }
+.step__btn:hover:not(:disabled) { background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.step__btn:disabled { color: var(--muted); cursor: not-allowed; }
+.step__val { text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
+.bk__hint { color: var(--muted); font-size: var(--t-small); margin-top: var(--s-4); }
+.bk__fields { margin-top: var(--s-5); }
+.bk__submit { margin-top: var(--s-4); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+#bk-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
+#bk-times { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-2); }
+@media (max-width: 639px) {
+
+  #booking .opt { min-height: 48px; padding-block: 6px; }
+  
+  #booking .bk__sub { display: none; }
+  #booking .form .grid { row-gap: var(--s-3); }
+  #booking .bk__hint { margin-top: var(--s-2); }
+  #booking .bk__submit, #booking .bk__fields { margin-top: var(--s-3); }
+  #booking .bk__fieldset + .bk__fieldset { margin-top: var(--s-4); }
+  #booking .form .grid { row-gap: var(--s-4); }
+  #studio .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #studio .grid > * { grid-column: auto; }
+  #studio .develop { grid-column: 1 / -1; }
+  #studio .develop > img { aspect-ratio: 1.15; }
+  #admin .week { display: none; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #studio .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #studio .grid > * { grid-column: auto; }
+  #studio .develop { grid-column: 1 / -1; }
+  #studio .develop > img { aspect-ratio: 1.6; }
+  #spaces .grid > .tile:last-child .tile__media { aspect-ratio: 16 / 9; }
+}
+.chip {
+  display: inline-grid; place-items: center; min-width: 0; height: 44px; padding: 0 var(--s-2);
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); color: var(--ink);
+  font: 500 var(--t-small)/1.1 var(--font-text); font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.chip:hover:not(:disabled) { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chip:disabled { color: var(--muted); border-color: var(--line); cursor: not-allowed; text-decoration: line-through; }
+.chip small { display: block; font-size: 12px; font-weight: 400; }
+.chip[aria-pressed="true"] small { color: var(--bg); }
+
+.bk__total { display: grid; gap: var(--s-1); padding-bottom: var(--s-3); }
+.bk__sum { font: var(--display-weight) var(--t-h2)/1.05 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.bk__sum span { font: 500 var(--t-small)/1 var(--font-text); letter-spacing: 0; color: var(--muted); margin-left: var(--s-2); }
+.bk__sub { font-size: var(--t-small); color: var(--muted); margin: 2px 0 var(--s-2); }
+.bk__lines { display: grid; gap: var(--s-1); font-size: var(--t-small); }
+.bk__lines li { display: flex; justify-content: space-between; gap: var(--s-4); color: var(--muted); font-variant-numeric: tabular-nums; }
+.bk__lines li span:last-child { color: var(--ink); white-space: nowrap; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+@media (max-width: 639px) { .field-row, .bk__pair { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
+
+/* ---- the admin board (the page's own product) ---- */
+.adm__bar { padding-bottom: var(--s-2); }
+.adm__bar p { font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.adm__bar b { font-weight: 500; color: var(--ink); }
+.week { margin: var(--s-3) 0 var(--s-4); row-gap: var(--s-2); }
+.week > * { grid-column: auto / span 2; }
+.week__free { font-size: var(--t-label); color: var(--muted); }
+.week__day { display: grid; gap: var(--s-2); align-content: start; min-height: 176px; padding-top: var(--s-2); border-top: 1px solid var(--line); }
+@media (min-width: 640px) and (max-width: 1023px) { .week > * { grid-column: auto / span 3; } }
+.week__day:first-child { border-top-color: var(--ink); }
+.week__date { display: flex; align-items: baseline; gap: var(--s-1); font-size: var(--t-label); color: var(--muted); }
+.week__block { display: block; padding: 4px 6px; font-size: var(--t-label); line-height: 1.3; background: color-mix(in oklab, var(--ink) 7%, var(--bg)); border-left: 2px solid var(--line-strong); }
+.week__block--ok { background: var(--ink); color: var(--bg); border-left-color: var(--accent); }
+.week__date b { font-size: var(--t-small); font-weight: 500; color: var(--ink); }
+#spaces .tile__media { aspect-ratio: 0.86; }
+.tile__more { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 500; width: fit-content;
+  text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.tile__more::after { content: "\2192"; }
+a.tile:hover .tile__more { text-decoration-color: var(--ink); }
+@media (max-width: 639px) { #admin .week { display: none; } }
+.adm__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: var(--s-2) var(--s-4);
+  align-items: center; padding-block: var(--s-4); border-bottom: 1px solid var(--line);
+}
+.adm__row b { display: block; font-weight: 500; }
+.adm__row span { color: var(--ink); font-size: var(--t-small); }
+.adm__end { display: flex; align-items: center; justify-content: flex-end; gap: var(--s-3); }
+.adm__money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.adm__row .btn { min-height: 36px; height: 36px; }
+.adm__row .adm__when b { font-size: var(--t-body); }
+@media (max-width: 639px) {
+  .adm__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s-1); }
+  .adm__end { justify-content: flex-start; }
+}
+.adm__row.is-new { animation: adm-new 1.8s var(--ease); }
+@keyframes adm-new { from { background: color-mix(in oklab, var(--accent) 16%, transparent); } to { background: transparent; } }
+.adm__empty { color: var(--muted); font-size: var(--t-small); padding-top: var(--s-4); }
+.st { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--s-2); border: 1px solid var(--line-strong); font-size: var(--t-label); font-weight: 500; white-space: nowrap; }
+.st--ok { background: var(--ink); border-color: var(--ink); color: var(--p-bg); }
+.adm__row .st { color: var(--ink); }
+.adm__row .st--ok { color: var(--p-bg); }
+.log { display: grid; gap: var(--s-3); }
+.log__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4); align-items: baseline; font-size: var(--t-small); }
+.log__item time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.log__empty { color: var(--muted); font-size: var(--t-small); }
+.channels { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--t-small); }
+.channels__item { display: inline-flex; align-items: center; gap: var(--s-2); }
+.channels img { width: 16px; height: 16px; }
+.adm__logtitle { margin: var(--s-5) 0 var(--s-3); }
+
+/* ---- the studio's photograph that develops ---- */
+.develop { margin: 0; overflow: clip; }
+.develop > img { display: block; width: 100%; height: auto; aspect-ratio: 0.87; object-fit: cover; }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+</head>
+<body>
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">본문으로 건너뛰기</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>한낮</a>
+    <nav class="nav__links" aria-label="주요">
+      <div class="nav__item"><a class="nav__link" href="#spaces">공간</a></div>
+      <div class="nav__item"><a class="nav__link" href="#booking">견적</a></div>
+      <div class="nav__item"><a class="nav__link" href="#admin">관리자</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">오시는 길</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#booking">촬영 예약하기</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--place hero--tall" data-enter aria-labelledby="hero-h">
+    <picture class="hero__bg" data-phone-fill>
+      <source media="(max-width: 639px)" srcset="assets/img/hero-780.webp" width="780" height="975">
+      <img src="assets/img/hero-1200.webp" srcset="assets/img/hero-1200.webp 1200w, assets/img/hero-1800.webp 1800w" sizes="100vw"
+           alt="흰 사이클로라마 앞이 텅 빈 촬영 스튜디오, 왼쪽 창으로 오후 빛이 들어온다" width="1800" height="1200"
+           fetchpriority="high" data-source="stand-in" data-subject="사이클로라마가 있는 스튜디오 전경">
+    </picture>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">성수동 촬영 스튜디오, 한낮</h1>
+        <p class="hero__lead">화이트 사이클로라마와 자연광 룸, 리빙 세트를 시간 단위로 빌립니다. 시간당 45,000원부터, 매일 9시에서 21시까지.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#booking">촬영 예약하기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="visit-h">찾아오는 길</h2></div>
+      <p class="type-moment"><a href="https://www.openstreetmap.org/search?query=%EC%84%B1%EC%88%98%EB%8F%99%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%9C%EC%9A%B8">성수동, 성동구</a></p>
+      <div class="grid grid--top">
+        <div class="span-6">
+          <div class="visit">
+            <div class="visit__cols">
+              <div class="visit__col">
+                <dl class="hours" data-tz="Asia/Seoul" data-assumed>
+                  <dt data-days="mon,tue,wed,thu,fri">평일</dt><dd>09:00–21:00</dd>
+                  <dt data-days="sat,sun">주말</dt><dd>10:00–20:00</dd>
+                </dl>
+              </div>
+              <div class="visit__col stack-4">
+                <p class="t-small">예약제로 운영합니다. 촬영 30분 전부터 들어와 준비할 수 있습니다.</p>
+                <a class="link" href="https://www.openstreetmap.org/search?query=%EC%84%B1%EC%88%98%EB%8F%99%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%9C%EC%9A%B8">주변 보기</a>
+              </div>
+            </div>
+            <ul class="visit__rows">
+              <li><span>주차</span><span>건물 뒤 2대</span></li>
+              <li><span>운영</span><span>예약제, 당일 예약은 전화로</span></li>
+            </ul>
+          </div>
+        </div>
+        <figure class="pl-photo span-6 start-7" style="--pl-r: 1.3333" data-moment="picture-develops">
+          <img src="assets/img/visit-1200.webp" alt="스튜디오 안에서 본 출입구, 열린 문으로 바깥 빛이 들어온다" width="1200" height="900" loading="lazy" data-source="stand-in" data-subject="스튜디오 출입구">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="spaces" aria-labelledby="spaces-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="spaces-h">공간과 요금</h2><p>세 개의 공간을 시간 단위로 빌립니다. 2시간부터, 부가세 포함입니다.</p></div>
+      <div class="grid grid--top">
+        <a class="tile tile--portrait span-4" href="#booking" data-space="a">
+          <div class="tile__media"><img src="assets/img/space-a-768.webp" alt="벽에 세워 둔 화이트, 크림, 오커 색 배경지 세 롤" width="768" height="960" loading="lazy" data-source="stand-in" data-subject="배경지 롤"></div>
+          <div class="tile__head"><h3>화이트 스튜디오 A</h3><span class="tile__price">60,000원</span></div>
+          <p class="tile__facts">사이클로라마 6m · 8명까지 · 시간당</p>
+          <span class="tile__more">이 공간으로 예약</span>
+        </a>
+        <a class="tile tile--portrait span-4" href="#booking" data-space="b">
+          <div class="tile__media"><img src="assets/img/space-b-1024.webp" alt="린넨 커튼이 드리운 큰 창과 벤치가 있는 자연광 룸" width="1024" height="1280" loading="lazy" data-source="stand-in" data-subject="자연광 룸"></div>
+          <div class="tile__head"><h3>데이라이트 룸 B</h3><span class="tile__price">45,000원</span></div>
+          <p class="tile__facts">창 자연광 · 4명까지 · 시간당</p>
+          <span class="tile__more">이 공간으로 예약</span>
+        </a>
+        <a class="tile tile--portrait span-4" href="#booking" data-space="c">
+          <div class="tile__media"><img src="assets/img/space-c-1024.webp" alt="린넨 소파와 원목 테이블, 종이 조명이 있는 리빙 세트" width="1024" height="1280" loading="lazy" data-source="stand-in" data-subject="리빙 세트"></div>
+          <div class="tile__head"><h3>리빙 세트 C</h3><span class="tile__price">50,000원</span></div>
+          <p class="tile__facts">가구와 소품 포함 · 6명까지 · 시간당</p>
+          <span class="tile__more">이 공간으로 예약</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="booking" style="--hm: 2" aria-labelledby="booking-h">
+    <div class="wrap">
+        <div class="section-head"><h2 id="booking-h">견적과 예약</h2><p>공간과 시간, 옵션을 고르면 금액이 바로 계산됩니다. 접수 후 하루 안에 확정해 드립니다.</p></div>
+        <form class="form" id="bk-form" action="mailto:hello@hannat.example" method="post" enctype="text/plain" novalidate>
+          <div class="grid grid--top">
+            <div class="span-6">
+              <fieldset class="bk__fieldset">
+                <legend class="t-label">공간</legend>
+                <label class="opt"><input type="radio" name="space" value="a" checked>
+                  <span class="opt__text"><span class="opt__name">화이트 스튜디오 A</span><span class="opt__detail">사이클로라마 6m, 기본 조명 2대</span></span>
+                  <span class="opt__price">60,000원/시간</span></label>
+                <label class="opt"><input type="radio" name="space" value="b">
+                  <span class="opt__text"><span class="opt__name">데이라이트 룸 B</span><span class="opt__detail">창 자연광, 오전이 가장 밝습니다</span></span>
+                  <span class="opt__price">45,000원/시간</span></label>
+                <label class="opt"><input type="radio" name="space" value="c">
+                  <span class="opt__text"><span class="opt__name">리빙 세트 C</span><span class="opt__detail">가구와 소품 포함, 인물 촬영용</span></span>
+                  <span class="opt__price">50,000원/시간</span></label>
+              </fieldset>
+              <div class="bk__pair">
+                <fieldset class="bk__fieldset">
+                  <legend class="t-label">이용 시간</legend>
+                  <div class="step">
+                    <button class="step__btn" type="button" data-step="hours" data-by="-1" aria-label="이용 시간 한 시간 줄이기">−</button>
+                    <output class="step__val" id="bk-hours">2시간</output>
+                    <button class="step__btn" type="button" data-step="hours" data-by="1" aria-label="이용 시간 한 시간 늘리기">+</button>
+                  </div>
+                </fieldset>
+                <fieldset class="bk__fieldset">
+                  <legend class="t-label">인원</legend>
+                  <div class="step">
+                    <button class="step__btn" type="button" data-step="people" data-by="-1" aria-label="인원 한 명 줄이기">−</button>
+                    <output class="step__val" id="bk-people">2명</output>
+                    <button class="step__btn" type="button" data-step="people" data-by="1" aria-label="인원 한 명 늘리기">+</button>
+                  </div>
+                </fieldset>
+              </div>
+              <fieldset class="bk__fieldset">
+                <legend class="t-label">추가 옵션</legend>
+                <label class="opt opt--line"><input type="checkbox" name="opt" value="light">
+                  <span class="opt__name">조명 장비 2대</span><span class="opt__price">30,000원</span></label>
+                <label class="opt opt--line"><input type="checkbox" name="opt" value="retouch">
+                  <span class="opt__name">보정 5장</span><span class="opt__price">50,000원</span></label>
+                <label class="opt opt--line"><input type="checkbox" name="opt" value="makeup">
+                  <span class="opt__name">메이크업 룸</span><span class="opt__price">40,000원</span></label>
+                <label class="opt opt--line"><input type="checkbox" name="opt" value="backdrop">
+                  <span class="opt__name">배경지 색상 교체</span><span class="opt__price">15,000원</span></label>
+              </fieldset>
+              <p class="bk__hint">4명까지는 공간 요금에 포함되고, 1명당 15,000원이 더해집니다.</p>
+            </div>
+
+            <div class="span-6 start-7">
+              <div class="bk__total">
+                <p class="t-label muted">합계</p>
+                <p class="bk__sum"><output id="bk-total">120,000</output><span>원</span></p>
+                <p class="bk__sub" id="bk-sub">화이트 스튜디오 A · 2시간 · 부가세 포함</p>
+                <ul class="bk__lines" id="bk-lines"></ul>
+              </div>
+              <fieldset class="bk__fieldset">
+                <legend class="t-label">날짜</legend>
+                <div class="chips" id="bk-days" role="group" aria-label="촬영 날짜"></div>
+                <p class="field__error" id="bk-slot-err" hidden>날짜와 시작 시간을 골라 주세요.</p>
+              </fieldset>
+              <fieldset class="bk__fieldset">
+                <legend class="t-label">시작 시간</legend>
+                <div class="chips" id="bk-times" role="group" aria-label="시작 시간"></div>
+              </fieldset>
+              <div class="field-row bk__fields">
+                <div class="field"><label for="bk-name">이름</label>
+                  <input id="bk-name" name="name" type="text" autocomplete="name" required aria-describedby="bk-name-err">
+                  <p class="field__error" id="bk-name-err" hidden>예약자 이름을 적어 주세요.</p></div>
+                <div class="field"><label for="bk-phone">휴대폰</label>
+                  <input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required pattern="[0-9][0-9\-]{8,13}" aria-describedby="bk-phone-err">
+                  <p class="field__error" id="bk-phone-err" hidden>숫자로 된 휴대폰 번호를 적어 주세요.</p></div>
+              </div>
+              <div class="btn-row bk__submit">
+                <button class="btn btn--primary" type="submit">촬영 예약하기</button>
+              </div>
+              <p class="form__status" role="status" data-form-status></p>
+            </div>
+          </div>
+        </form>
+    </div>
+  </section>
+
+  <section class="section" id="admin" aria-labelledby="admin-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="admin-h">관리자 화면</h2>
+        <p>접수된 예약이 바로 쌓입니다. 확정을 누르면 시트, 디스코드, 카카오로 알림이 나갑니다.</p>
+      </div>
+      <div class="adm__bar">
+        <p>접수 <b id="adm-count">0</b>건 · 확정 <b id="adm-confirmed">0</b>건 · 확정 금액 <b id="adm-sum">0</b>원</p>
+      </div>
+      <div class="grid week" id="adm-week" aria-label="앞으로 엿새 예약"></div>
+      <div class="grid grid--top adm__body">
+        <div class="span-6">
+          <ul class="adm__list" id="adm-list" aria-live="polite"></ul>
+          <p class="adm__empty" id="adm-empty" hidden>아직 접수된 예약이 없습니다. 위에서 예약을 접수하면 여기에 바로 나타납니다.</p>
+        </div>
+        <div class="span-6 start-7">
+          <div class="channels">
+            <span class="channels__item"><img src="assets/icons/google-sheets.svg" data-icon="google-sheets" alt="" width="16" height="16">구글 시트</span>
+            <span class="channels__item"><img src="assets/icons/discord.svg" data-icon="discord" alt="" width="16" height="16">디스코드</span>
+            <span class="channels__item"><img src="assets/icons/kakaotalk.svg" data-icon="kakaotalk" alt="" width="16" height="16">카카오톡</span>
+          </div>
+          <p class="t-label adm__logtitle">자동 알림</p>
+          <ol class="log" id="adm-log" aria-live="polite"></ol>
+          <p class="log__empty" id="adm-log-empty">알림이 나가면 여기에 기록됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="studio" aria-labelledby="studio-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="studio-h">스튜디오 안</h2><p>조명과 소품, 메이크업 룸까지 촬영에 필요한 것을 갖췄습니다.</p></div>
+      <div class="grid grid--top">
+        <figure class="pl-photo span-4" style="--pl-r: 0.8">
+          <img src="assets/img/gear-1000.webp" alt="벽을 따라 세워 둔 스탠드와 소프트박스, 우산 조명" width="1000" height="1250" loading="lazy" data-source="stand-in" data-subject="조명 장비">
+        </figure>
+        <figure class="pl-photo span-4" style="--pl-r: 0.8">
+          <img src="assets/img/lounge-900.webp" alt="둥근 거울과 의자가 놓인 메이크업 코너" width="900" height="900" loading="lazy" data-source="stand-in" data-subject="메이크업 코너">
+        </figure>
+        <figure class="pl-photo span-4" style="--pl-r: 0.8">
+          <img src="assets/img/set-c-1000.webp" alt="흰 벽 앞에 놓인 원목 테이블과 의자, 화분" width="1000" height="750" loading="lazy" data-source="stand-in" data-subject="촬영 세트">
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">촬영 예약</h2><p class="t-lead">2시간부터, 부가세 포함. 12월과 1월은 주말 오전이 먼저 찹니다.</p></div>
+        <a class="btn btn--primary" href="#booking">촬영 예약하기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="assets/img/close-1000.webp" alt="린넨 천을 얹은 원목 스툴과 바닥에 놓인 검은 테이프" width="1000" height="1000" loading="lazy" data-source="stand-in" data-subject="스튜디오 소품"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-3 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>한낮</a>
+          <p class="footer__lede">성수동에서 시간 단위로 빌리는 촬영 스튜디오입니다.</p>
+        </div>
+        <div class="span-3 footer__col"><h3>스튜디오</h3><ul><li><a href="#spaces">공간과 요금</a></li><li><a href="#studio">스튜디오 안</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>예약</h3><ul><li><a href="#booking">견적과 예약</a></li><li><a href="#admin">관리자 화면</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>찾아오기</h3><ul><li><a href="#visit">위치와 시간</a></li><li><a href="mailto:hello@hannat.example">문의하기</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 한낮</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="빠른 예약">
+  <a class="btn btn--primary" href="#booking">촬영 예약하기</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="booking.js"></script>
+
+<div id="out">pending</div>
+<script>
+window.addEventListener('load', () => setTimeout(async () => {
+  const q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
+  const log = {};
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  try {
+    log.initialTotal = q('#bk-total').textContent;
+    // pick the living set + a retouch option + one more hour
+    q('input[name="space"][value="c"]').click();
+    q('input[name="opt"][value="retouch"]').click();
+    q('[data-step="hours"][data-by="1"]').click();
+    await wait(50);
+    log.afterChoice = q('#bk-total').textContent;
+    log.sub = q('#bk-sub').textContent;
+    log.lines = qa('#bk-lines li').map(li => li.textContent).join(' | ');
+    // a day and a free slot
+    const day = qa('#bk-days .chip')[1]; day.click();
+    await wait(50);
+    const free = qa('#bk-times .chip').find(b => !b.disabled);
+    log.slot = free ? free.textContent : 'none';
+    free.click();
+    await wait(30);
+    // fields
+    const n = q('#bk-name'), p = q('#bk-phone');
+    n.value = '테스트'; p.value = '010-1234-5678';
+    n.dispatchEvent(new Event('input', {bubbles:true})); p.dispatchEvent(new Event('input', {bubbles:true}));
+    const before = qa('#adm-list .adm__row').length;
+    q('#bk-form').requestSubmit();
+    await wait(200);
+    log.status = q('[data-form-status]').textContent;
+    log.rowsBefore = before;
+    log.rowsAfter = qa('#adm-list .adm__row').length;
+    log.topRow = qa('#adm-list .adm__row')[0] ? qa('#adm-list .adm__row')[0].textContent.replace(/\s+/g,' ').trim() : 'none';
+    log.logCount = qa('#adm-log .log__item').length;
+    log.logTop = qa('#adm-log .log__item')[0] ? qa('#adm-log .log__item')[0].textContent : 'none';
+    log.counts = q('#adm-count').textContent + '/' + q('#adm-confirmed').textContent + '/' + q('#adm-sum').textContent;
+    // confirm the new booking
+    const btn = qa('#adm-list .adm__row')[0].querySelector('button');
+    if (btn) { btn.click(); await wait(80); }
+    log.afterConfirm = q('#adm-confirmed').textContent + ' confirmed; ' + (qa('#adm-list .adm__row')[0].querySelector('.st--ok') ? 'badge ok' : 'no badge');
+    log.logTop2 = qa('#adm-log .log__item')[0] ? qa('#adm-log .log__item')[0].textContent : 'none';
+    log.week = qa('#adm-week .week__block').length;
+    log.errors = window.__errs || [];
+  } catch (e) { log.error = String(e && e.stack || e); }
+  document.getElementById('out').textContent = 'RESULT ' + JSON.stringify(log);
+}, 900));
+window.__errs = [];
+window.addEventListener('error', e => window.__errs.push(String(e.message)));
+</script>
+</body>
+</html>
